@@ -1,0 +1,44 @@
+import pandas as pd
+
+def calculate_xy(valid_groups):
+
+    results = []
+
+    for group_key, group_data in valid_groups:
+
+        # Tag ID 및 Sequence
+        tag_id, tag_seq = group_key
+
+        # 대표 timestamp 산출 
+        ts = pd.to_datatime(group_data["ts"]).mean()
+
+        # Scanner 별 RSSI 산출
+        rssi1 = group_data[group_data["sensorOrder"] == 1]["rssi"].iloc[0]
+        rssi2 = group_data[group_data["sensorOrder"] == 2]["rssi"].iloc[0]
+        rssi3 = group_data[group_data["sensorOrder"] == 3]["rssi"].iloc[0]
+        rssi4 = group_data[group_data["sensorOrder"] == 4]["rssi"].iloc[0]
+
+        #X/Y 좌표 계산
+
+        x = (rssi4 - rssi2) * 0.2
+        y = (rssi3 - rssi1) * 0.2
+
+        results.append( {
+            "tagId": tag_id,
+            "tagSeq": tag_seq,
+            "ts": ts,
+            "x": x,
+            "y": y
+        })
+
+    position_df = pd.DataFrame(
+        results,
+        columns=["tagId", "tagSeq", "x", "y"]
+    )
+
+    # Tag별 시간순 정렬
+    position_df = position_df.sort_values(
+        ["tagId", "ts"]
+    ).reset_index(drop=True)
+
+    return position_df

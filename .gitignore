@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# IDE settings
+.vscode/
+.idea/
+
+# BLE measurement logs
+logs_*/
+*.csv
+*.log
+
+# Analysis output
+output_*/
+*.xlsx
+*.pptx
+*.png
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
