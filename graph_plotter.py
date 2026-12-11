@@ -82,3 +82,71 @@ def plot_xy(position_df, tag_id=None, save_path="xy_plot.png", show=True, title=
 
     # plt.close()
 
+def plot_ble_rtk_compare(
+    ble_df,
+    rtk_df,
+    ble_x_col,
+    ble_y_col,
+    title,
+    save_path=None
+):
+    fig, ax = plt.subplots(figsize=(8, 9))
+
+    # RTK 원본 기준 궤적
+    ax.plot(
+        rtk_df["rtk_x"],
+        rtk_df["rtk_y"],
+        "kx-",
+        label="RTK Reference",
+        linewidth=1.5,
+        markersize=5,
+        markeredgewidth=1.5
+    )
+
+    # BLE 좌표
+    ax.plot(
+        ble_df[ble_x_col],
+        ble_df[ble_y_col],
+        "bx--",
+        label="BLE Position",
+        linewidth=1,
+        markersize=6
+    )
+
+    ax.set_xlabel("X (m)", fontsize=14)
+    ax.set_ylabel("Y (m)", fontsize=14)
+    ax.set_title(title, fontsize=14)
+
+    ax.tick_params(axis="both", labelsize=12)
+
+    # 축 범위
+    ax.set_xlim(-6, 6)
+    ax.set_ylim(-8, 8)
+
+    # 축 눈금
+    ax.set_xticks(np.arange(-6, 6, 1))
+    ax.set_yticks(np.arange(-8, 8, 1))
+
+    # 굵은 기준선
+    ax.axvline(x=0, color="black", linewidth=1.5)
+    ax.axhline(y=0, color="black", linewidth=1.5)
+
+    # 격자
+    ax.grid(True, alpha=0.3)
+
+    # 비율 고정
+    ax.set_aspect("equal", adjustable="box")
+
+    ax.legend()
+
+    fig.tight_layout()
+
+    # 저장은 맨 마지막에
+    if save_path is not None:
+        fig.savefig(
+            save_path,
+            dpi=300,
+            bbox_inches="tight"
+        )
+
+    plt.close(fig)
